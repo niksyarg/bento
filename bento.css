@@ -1,0 +1,72 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f7f7f7;
+    padding: 20px;
+}
+
+.bento-container {
+    display: grid;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+h3 { font-size: 1.5rem; line-height: 1.1; margin-bottom: 10px; }
+.purple-text { color: #6333ff; font-style: italic; }
+.yellow-text { color: #ffcc00; }
+
+
+.img-full { width: 100%; height: auto; }
+.img-small { width: 150px; }
+.stars { width: 120px; margin: 10px 0; }
+.img-avatars { width: 100px; margin-top: 10px; }
+
+
+.card-main, .card-grow { background: #6333ff; color: white; }
+.card-ai-write { background: #ffcc00; }
+
+
+
+
+@media (max-width: 767px) {
+    .bento-container { grid-template-columns: 1fr; }
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .bento-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+@media (min-width: 1024px) {
+    .bento-container {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto auto auto;
+    }
+
+    .card-create   { grid-area: 1 / 1 / 2 / 2; }
+    .card-main     { grid-area: 1 / 2 / 2 / 4; text-align: center; }
+    .card-calendar { grid-area: 1 / 4 / 3 / 5; }
+    .card-ai-write { grid-area: 2 / 1 / 4 / 2; }
+    .card-platforms { grid-area: 2 / 2 / 3 / 3; }
+    .card-consistent { grid-area: 2 / 3 / 3 / 4; }
+    .card-audience { grid-area: 3 / 2 / 4 / 3; }
+    .card-grow     { grid-area: 3 / 3 / 4 / 5; flex-direction: row; align-items: center; }
+}
